@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write # npm trusted publishing (OIDC), no NPM_TOKEN
     outputs:
       release_ref: ${{ steps.version.outputs.tag }}
     defaults:
@@ -34,6 +35,14 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
+
+      # Trusted publishing needs npm >= 11.5.1 (Node 24 ships it).
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -62,8 +71,6 @@ jobs:
 
       - name: Bump version, commit, tag, and push (retries on a racing release)
         id: version
-        env:
-          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
         # Two pushes to main close together can both reach this job before either
         # has published, so each computes the same "next" version and races to
         # push its release commit — whichever loses gets a plain non-fast-forward
@@ -137,9 +144,7 @@ jobs:
           echo "tag=v$(bun pm pkg get version | tr -d '"')" >> "$GITHUB_OUTPUT"
 
       - name: Publish
-        run: bun publish --access public
-        env:
-          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
 
   deploy-docs:
     name: Deploy matching docs
