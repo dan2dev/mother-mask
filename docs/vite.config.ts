@@ -10,9 +10,9 @@ export default defineConfig({
 
   plugins: [ssrDevPlugin()],
 
-  // There is no `index.html` — every page is server-rendered per request
-  // (src/app-handler.ts) rather than prerendered, so Vite has no HTML page to
-  // serve or transform by default. `appType: 'custom'` turns that default
+  // There is no `index.html` — pages are rendered by src/app-handler.ts (per
+  // request in dev, by scripts/prerender.ts at build time), so Vite has no
+  // HTML page to serve or transform by default. `appType: 'custom'` turns that default
   // behavior off entirely; plugin-ssr-dev.ts's middleware takes over instead.
   appType: 'custom',
 

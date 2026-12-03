@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mother-mask.dan2.dev/sitemap.xml
+Sitemap: https://mother-mask.js.org/sitemap.xml

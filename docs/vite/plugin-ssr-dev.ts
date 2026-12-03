@@ -1,6 +1,6 @@
 /**
- * Dev-mode counterpart to the Cloudflare Pages Function: makes `bun run dev`
- * server-render every request the same way production does, instead of
+ * Dev-mode counterpart to scripts/prerender.ts: makes `bun run dev`
+ * server-render every request the same way the production build does, instead of
  * serving a static `index.html`.
  *
  * Registered with `vite.config.ts`'s `appType: 'custom'`, which disables
@@ -10,7 +10,7 @@
  * static file serving from `public/`), so by the time a request reaches this
  * middleware it has already failed to match a real static asset and is
  * either a page route or genuinely unknown; `appFetch` (src/app-handler.ts)
- * resolves that the same way the Cloudflare Function does.
+ * resolves that the same way the prerender does.
  *
  * `server.transformIndexHtml` is Vite's dev-time HTML transform — it injects
  * the HMR client and rewrites the shell's dev-time `<script src="/src/main.ts">`

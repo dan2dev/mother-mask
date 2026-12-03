@@ -18,10 +18,9 @@
  * Generated *files* rather than Vite virtual modules (this used to be
  * `vite/plugin-snippets.ts`, serving `virtual:snippets`, `virtual:snippet-langs`
  * and `virtual:snippets/<adapter>`) — see update-page-dates.ts's doc comment
- * for why: the per-request SSR handler (src/app-handler.ts) is bundled by
- * Wrangler's own bundler when deployed as a Cloudflare Pages Function, which
- * cannot resolve a Vite virtual module id, but resolves an ordinary file like
- * any other bundler would. `src/lib/framework.ts`'s lazy `import()` per
+ * for why: the SSR handler (src/app-handler.ts) also runs under plain Bun in
+ * scripts/prerender.ts, which cannot resolve a Vite virtual module id, but
+ * resolves an ordinary file like any other runtime would. `src/lib/framework.ts`'s lazy `import()` per
  * adapter still code-splits exactly as before — it just points at a real file
  * now instead of a virtual module id.
  */

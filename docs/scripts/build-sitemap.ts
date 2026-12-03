@@ -7,10 +7,7 @@
  * do this and the wrong one: a `lastmod` that moves on every deploy tells a
  * crawler nothing, and teaches it to ignore the field for this site entirely.
  *
- * This used to be part of prerender.ts, generated alongside every page's HTML
- * file in the same pass. Under per-request SSR there is no more per-page
- * prerendering loop to piggyback on, so it's its own small step — the content
- * and logic are unchanged.
+ * Runs after scripts/prerender.ts as its own small step.
  */
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'

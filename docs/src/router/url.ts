@@ -2,9 +2,8 @@
  * URL shapes, in one place.
  *
  * Every page's canonical URL is its route path with no extension —
- * `/quick-start`, `/api`, and `/` for home — resolved fresh per request by
- * src/app-handler.ts rather than baked into files on disk, so there's no
- * host-side rewrite rule to keep in sync with this module.
+ * `/quick-start`, `/api`, and `/` for home. scripts/prerender.ts writes each
+ * to `<path>.html`, which GitHub Pages serves at the extensionless URL.
  */
 
 import { BASE_PATH, SITE_URL } from '../site.ts'
@@ -14,9 +13,9 @@ import { BASE_PATH, SITE_URL } from '../site.ts'
  * that ever changes. Derived from `site.ts`'s `BASE_PATH` (also what
  * `vite.config.ts` sets as Vite's `base`) rather than reading
  * `import.meta.env.BASE_URL` directly: this module is imported by
- * src/app-handler.ts, which is bundled both by Vite (dev-mode SSR) and by
- * Wrangler's own bundler (the Cloudflare Pages Function) — the latter never
- * defines `import.meta.env`, Vite-injected globals only exist for code Vite
+ * src/app-handler.ts, which runs both under Vite (dev-mode SSR) and under
+ * plain Bun (scripts/prerender.ts) — the latter never defines
+ * `import.meta.env`, Vite-injected globals only exist for code Vite
  * itself builds.
  */
 export const BASE: string = normalizeBase(BASE_PATH)

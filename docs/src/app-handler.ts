@@ -1,16 +1,13 @@
 /**
  * Turns a `Request` into an HTML `Response` — the one place a URL becomes a
  * page. Used identically by Vite's dev-mode SSR middleware (vite/plugin-ssr-dev.ts)
- * and the Cloudflare Pages Function (functions/[[path]].ts); only Fetch API
- * globals are used here (Request/Response/URL), no Vite-, Node-, Bun-, or
- * Workers-binding-specific API, so the same module works unmodified under
- * whichever bundler builds it.
+ * and the build-time prerender (scripts/prerender.ts); only Fetch API globals
+ * are used here (Request/Response/URL), so the same module runs unmodified
+ * under Vite and plain Bun.
  *
- * There is no prerendering: every request is server-rendered fresh via
- * `renderPage()` (entry-server.ts) — nuclo-router's `start()` + `run()` around
- * `renderToString()`.
- * `src/main.ts` then `hydrate()`s onto exactly this markup — real per-request
- * SSR with genuine hydration, not prerendering.
+ * Pages are rendered via `renderPage()` (entry-server.ts) — nuclo-router's
+ * `start()` + `run()` around `renderToString()` — and `src/main.ts` then
+ * `hydrate()`s onto exactly this markup.
  */
 import { renderPage } from './entry-server.ts'
 import { NOT_FOUND } from './router/not-found.ts'
@@ -30,7 +27,7 @@ export type ViteManifest = Record<string, ViteManifestEntry>
  * Present verbatim in the template so `transformHtml` has something to
  * replace: Vite's dev server rewrites it into an HMR-aware module URL
  * (`server.transformIndexHtml`); `buildProdTransform` below replaces it with
- * the real hashed asset tags for prod/Cloudflare.
+ * the real hashed asset tags for the production build.
  */
 const DEV_SCRIPT_TAG = '<script type="module" src="/src/main.ts"></script>'
 

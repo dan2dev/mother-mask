@@ -10,9 +10,9 @@
  *
  * A generated *file* rather than a Vite virtual module (this used to be
  * `vite/plugin-package-meta.ts`, serving `virtual:package-meta`) — see
- * update-page-dates.ts's doc comment for why: Wrangler's own bundler, used to
- * deploy src/app-handler.ts as a Cloudflare Pages Function, cannot resolve a
- * Vite virtual module id.
+ * update-page-dates.ts's doc comment for why: scripts/prerender.ts runs
+ * src/app-handler.ts under plain Bun, which cannot resolve a Vite virtual
+ * module id.
  *
  * Build the library before the docs; the deploy workflow already does.
  */

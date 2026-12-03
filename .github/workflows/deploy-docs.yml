@@ -16,7 +16,8 @@ on:
 
 permissions:
   contents: read
-  deployments: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: deploy-docs
@@ -26,6 +27,9 @@ jobs:
   deploy:
     name: Build and deploy docs
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -58,12 +62,11 @@ jobs:
         working-directory: docs
         run: bun run build
 
-      - name: Deploy to Cloudflare
-        uses: cloudflare/wrangler-action@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: docs
-          packageManager: bun
-          command: pages deploy dist
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          path: docs/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

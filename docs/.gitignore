@@ -9,16 +9,11 @@ lerna-debug.log*
 
 node_modules
 
-# Build output: the client bundle + manifest that src/app-handler.ts renders
-# against. No separate SSR build — Wrangler bundles src/app-handler.ts itself
-# when deploying functions/[[path]].ts.
+# Build output: the client bundle plus prerendered HTML (scripts/prerender.ts).
 dist
 
 # Written by `bun run generate` (runs before dev and build).
 src/generated
-
-# Wrangler's local cache and dry-run state.
-.wrangler
 
 *.local
 

@@ -15,9 +15,9 @@
  *
  * A generated *file* rather than a Vite virtual module (this used to be
  * `vite/plugin-page-dates.ts`, serving `virtual:page-dates`) because the
- * per-request SSR handler (src/app-handler.ts) is bundled by Wrangler's own
- * bundler when deployed as a Cloudflare Pages Function, which has no Vite
- * plugin pipeline to resolve a virtual module id — an ordinary file on disk
+ * SSR handler (src/app-handler.ts) is also run directly by Bun in
+ * scripts/prerender.ts, which has no Vite plugin pipeline to resolve a
+ * virtual module id — an ordinary file on disk
  * is resolvable by any bundler. Run by `bun run build` before `vite build`;
  * gitignored like every other generated file.
  *
