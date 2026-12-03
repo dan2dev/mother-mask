@@ -10,7 +10,8 @@ import { resolve } from 'node:path'
 import { appFetch, buildProdTransform, type ViteManifest } from '../src/app-handler.ts'
 import { NOT_FOUND } from '../src/router/not-found.ts'
 import { ROUTES } from '../src/router/routes.ts'
-import { absoluteUrl } from '../src/router/url.ts'
+import { SITE_URL } from '../src/site.ts'
+import { href } from '../src/router/url.ts'
 
 const OUT_DIR = resolve(import.meta.dirname, '../dist')
 const manifestPath = resolve(OUT_DIR, '.vite/manifest.json')
@@ -18,7 +19,7 @@ const manifestPath = resolve(OUT_DIR, '.vite/manifest.json')
 const transform = buildProdTransform(JSON.parse(await readFile(manifestPath, 'utf8')) as ViteManifest)
 
 for (const route of [...ROUTES, NOT_FOUND]) {
-  const response = await appFetch(new Request(absoluteUrl(route.path)), transform)
+  const response = await appFetch(new Request(new URL(href(route.path), SITE_URL)), transform)
   if (response.status !== (route === NOT_FOUND ? 404 : 200)) throw new Error(`/${route.path} rendered with status ${response.status}`)
   const file = `${route.path || 'index'}.html`
   await writeFile(resolve(OUT_DIR, file), await response.text(), 'utf8')

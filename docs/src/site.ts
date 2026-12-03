@@ -4,8 +4,10 @@
  */
 
 /**
- * Path the site is deployed under, always with both slashes. The site is
- * deployed at the root of its own custom domain, so this is `/`.
+ * Path the site is deployed under, always with both slashes. Until js.org
+ * activates mother-mask.js.org, the site is served from
+ * https://dan2dev.github.io/mother-mask/, so this is `/mother-mask/`; switch
+ * it back to `/` when the custom domain is set on GitHub Pages.
  *
  * Read by vite.config.ts (as Vite's `base`, which is what fills
  * `import.meta.env.BASE_URL` for the client bundle) and by
@@ -14,7 +16,7 @@
  * `import.meta.env.BASE_URL` directly — see url.ts). One value, so a move to
  * another path or another host is a one-line change.
  */
-export const BASE_PATH = '/'
+export const BASE_PATH = '/mother-mask/'
 
 /** Production origin. Always ends in a slash. */
 export const SITE_URL = 'https://mother-mask.js.org/'

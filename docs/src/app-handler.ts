@@ -42,12 +42,12 @@ const htmlTemplate = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="${href('favicon.svg')}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="${href('favicon-32x32.png')}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="${href('favicon-16x16.png')}" />
+    <link rel="shortcut icon" href="${href('favicon.ico')}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="${href('apple-touch-icon.png')}" />
+    <link rel="manifest" href="${href('site.webmanifest')}" />
     <meta name="apple-mobile-web-app-title" content="mother-mask" />
     <meta name="theme-color" content="#07080e" />
     {{head}}
@@ -78,12 +78,12 @@ export function buildProdTransform(manifest: ViteManifest): (html: string) => st
   const entry = manifest['src/main.ts']
   if (!entry) throw new Error("Vite manifest is missing the 'src/main.ts' entry — was `build.manifest` left off vite.config.ts?")
 
-  const scriptTag = `<script type="module" crossorigin src="/${entry.file}"></script>`
-  const cssTags = (entry.css ?? []).map((href) => `<link rel="stylesheet" crossorigin href="/${href}">`)
+  const scriptTag = `<script type="module" crossorigin src="${href(entry.file)}"></script>`
+  const cssTags = (entry.css ?? []).map((file) => `<link rel="stylesheet" crossorigin href="${href(file)}">`)
   const preloadTags = (entry.imports ?? [])
     .map((key) => manifest[key]?.file)
     .filter((file): file is string => Boolean(file))
-    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
+    .map((file) => `<link rel="modulepreload" crossorigin href="${href(file)}">`)
 
   const prodTags = [scriptTag, ...cssTags, ...preloadTags].join('\n    ')
 
