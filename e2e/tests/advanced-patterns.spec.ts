@@ -221,8 +221,16 @@ for (const segmented of [true, false]) {
                 input.value = raw
                 input.setSelectionRange(pos, pos)
                 input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: kind, data: char }))
+                // Deleting through a field keeps its dividers when later data
+                // survives. Arrays can resolve to another layout and stay raw.
+                const removed = cfg.full.slice(start, end)
+                const tail = cfg.full.slice(end)
+                const literals = Array.from(removed).filter(c => !isData(c)).join('')
+                const rescueDelete = kind.startsWith('delete') && !Array.isArray(cfg.mask)
+                  && Array.from(removed).some(isData) && Array.from(tail).some(isData)
                 const formatValue = kind === 'insertText'
-                  ? rescueReplace(cfg.mask, cfg.full, raw, pos, char.length, options) : raw
+                  ? rescueReplace(cfg.mask, cfg.full, raw, pos, char.length, options)
+                  : rescueDelete ? raw.slice(0, pos) + literals + tail : raw
                 const m = buildMask(formatValue, cfg.mask, pos, { ...options, eager: kind.startsWith('delete') ? false : eager })
                 const value = m.process()
                 const suffix = cfg.full.slice(end)

@@ -305,6 +305,18 @@ describe('disposer lifecycle', () => {
     real()
   })
 
+  it('disposing a duplicate pattern binding preserves the original mask', () => {
+    const real = bind(input, '99/99')
+    const duplicate = bind(input, '9999')
+    duplicate()
+    expect(input.getAttribute('data-masked')).toBe('99/99')
+    input.value = '1234'
+    input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText' }))
+    expect(input.value).toBe('12/34')
+    real()
+    expect(input.hasAttribute('data-masked')).toBe(false)
+  })
+
   it('disposing one bound input never affects another', () => {
     const other = setupInput()
     const disposeA = bind(input, '99/99')

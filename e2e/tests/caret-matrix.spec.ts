@@ -194,7 +194,14 @@ async function runMatrix(
           // bind() suppresses eager for delete-type edits, so a separator
           // the user just removed is not immediately re-added — the pure
           // expectation has to be computed the same way.
-          const m = window.motherMask.buildMask(raw, mask, start, { ...options, eager: false })
+          // A static mask preserves separators crossed by a selection that
+          // removes data, keeping untouched later fields in their segments.
+          const removed = full.slice(start, end)
+          const tail = full.slice(end)
+          const literals = Array.from(removed).filter(c => !isData(c)).join('')
+          const formatValue = !Array.isArray(mask) && Array.from(removed).some(isData) && Array.from(tail).some(isData)
+            ? raw.slice(0, start) + literals + tail : raw
+          const m = window.motherMask.buildMask(formatValue, mask, start, { ...options, eager: false })
           const expectedValue = m.process()
           const suffix = full.slice(end)
           const backwardLimit = !expectedValue.startsWith(full.slice(0, start)) && expectedValue.endsWith(suffix)

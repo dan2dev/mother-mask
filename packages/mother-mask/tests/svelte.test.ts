@@ -103,6 +103,18 @@ describe('motherMask action', () => {
 })
 
 describe('motherMaskDecimal action', () => {
+  it('uses the existing input value and handles typing without parameters or a callback', () => {
+    const input = mountInput()
+    input.value = '1234'
+    action = motherMaskDecimal(input)
+    expect(input.value).toBe('1,234')
+    input.value = '5678'
+    input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText' }))
+    expect(input.value).toBe('5,678')
+    action.update({ options: { prefix: '$' } })
+    expect(input.value).toBe('$5,678')
+  })
+
   it('formats the initial value and sets inputmode="decimal"', () => {
     const input = mountInput()
     action = motherMaskDecimal(input, { value: '123456' })
