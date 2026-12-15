@@ -51,7 +51,7 @@ export const builderPresets: readonly BuilderPreset[] = [
   { id: 'postal', label: 'Brazilian postal code', category: 'Contact & IDs', sample: '12345678', formatted: '12345-678', settings: { kind: 'pattern', mask: '99999-999' } },
   { id: 'zip', label: 'US ZIP code', category: 'Contact & IDs', sample: '90210', formatted: '90210', settings: { kind: 'pattern', mask: '99999' } },
   { id: 'cpf', label: 'CPF', category: 'Contact & IDs', sample: '12345678909', formatted: '123.456.789-09', settings: { kind: 'pattern', mask: '999.999.999-99' } },
-  { id: 'cnpj', label: 'CNPJ', category: 'Contact & IDs', sample: '12345678000195', formatted: '12.345.678/0001-95', settings: { kind: 'pattern', mask: '99.999.999/9999-99' } },
+  { id: 'cnpj', label: 'CNPJ (alphanumeric)', category: 'Contact & IDs', sample: '12abc34501de35', formatted: '12.ABC.345/01DE-35', description: '12 letters or digits + 2 check digits', settings: { kind: 'pattern', mask: 'AA.AAA.AAA/AAAA-99', tokens: [{ key: 'A', match: '[A-Za-z0-9]', flags: '', transform: 'uppercase' }] } },
   { id: 'card', label: 'Credit card', category: 'Contact & IDs', sample: '4111111111111111', formatted: '4111 1111 1111 1111', settings: { kind: 'pattern', mask: '9999 9999 9999 9999' } },
   { id: 'date', label: 'Date · day first', category: 'Dates & time', sample: '31122026', formatted: '31/12/2026', settings: { kind: 'pattern', mask: '99/99/9999' } },
   { id: 'iso-date', label: 'Date · year first', category: 'Dates & time', sample: '20261231', formatted: '2026-12-31', settings: { kind: 'pattern', mask: '9999-99-99' } },

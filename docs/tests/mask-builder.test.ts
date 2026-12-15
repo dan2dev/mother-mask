@@ -84,6 +84,16 @@ test('every starting example produces the value described by its label', () => {
   })
 })
 
+test('CNPJ preset accepts letters and legacy numbers with numeric check digits', () => {
+  const preset = builderPresets.find(({ id }) => id === 'cnpj')!
+  const result = build(preset.settings)
+  if (result.kind !== 'pattern') throw new Error('Expected a pattern')
+  expect(process('12abc34501de35', result.mask, result.options)).toBe('12.ABC.345/01DE-35')
+  expect(process('12345678000195', result.mask, result.options)).toBe('12.345.678/0001-95')
+  expect(process('12abc34501deXY35', result.mask, result.options)).toBe('12.ABC.345/01DE-35')
+  expect(result.script).toContain('AA.AAA.AAA/AAAA-99')
+})
+
 test('numeric steppers preserve unlimited values and respect bounds', () => {
   expect(stepBuilderNumber('', 1, 0)).toBe('0')
   expect(stepBuilderNumber('', 1, 1)).toBe('1')
