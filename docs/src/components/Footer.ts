@@ -1,5 +1,5 @@
 import { href } from '../router/url.ts'
-import { AUTHOR, NPM_URL, NUCLO_URL, REPO_URL } from '../site.ts'
+import { AUTHOR, NPM_URL, REPO_URL } from '../site.ts'
 
 export function Footer() {
   return footer(
@@ -19,8 +19,6 @@ export function Footer() {
             { className: 'footer-brand-fine-print' },
             'MIT License • By ',
             a({ href: AUTHOR.url, target: '_blank', rel: 'noreferrer' }, 'dan2dev'),
-            ' • Built with ',
-            a({ href: NUCLO_URL, target: '_blank', rel: 'noreferrer' }, 'Nuclo'),
           ),
         ),
       ),
