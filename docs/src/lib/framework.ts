@@ -24,9 +24,7 @@ export const loaders = {
   'nuclo': () => import('../generated/snippets/nuclo.ts'),
 } satisfies Record<Adapter, () => Promise<{ default: Catalog }>>
 
-// Exported so the home page's own framework teaser (lib/home-framework-teaser.ts)
-// can read/write the same preference — one persisted choice for the whole
-// site, not two competing ones.
+// Remember the reader's choice on the Frameworks page.
 export const STORAGE_KEY = 'mother-mask:framework'
 let selected: Framework = 'vanilla'
 let catalog: Catalog = baseSnippets

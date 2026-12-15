@@ -15,7 +15,6 @@ import 'nuclo'
 import './styles/global.css'
 
 import { App } from './app.ts'
-import { initToc } from './components/Toc.ts'
 import { initChrome } from './lib/chrome.ts'
 import { initTheme } from './lib/theme.ts'
 import { router } from './router/router.ts'
@@ -25,4 +24,3 @@ hydrate(App, document.getElementById('app')!)
 
 initTheme()
 initChrome()
-initToc()

@@ -14,7 +14,6 @@
  */
 import { createRouter, type RouteTable } from 'nuclo-router'
 
-import { syncToc } from '../components/Toc.ts'
 import { closeMobileMenu } from '../lib/chrome.ts'
 import { applyHeadTags, headTagsFor } from './head.ts'
 import { NOT_FOUND } from './not-found.ts'
@@ -47,6 +46,7 @@ export const router = createRouter(table, {
 
     applyHeadTags(headTagsFor(route))
     document.body.classList.toggle('home-page', route.path === '')
+    document.body.classList.toggle('playground-page', route.slug === 'playground')
     // Opts client-side pages into global.css's fade-in; a cold load never has it.
     document.body.classList.add('navigated')
 
@@ -59,7 +59,6 @@ export const router = createRouter(table, {
       if (kind === 'push') window.scrollTo({ top: 0, behavior: 'instant' })
       document.getElementById('main-content')?.focus({ preventScroll: true })
     }
-    syncToc()
   },
 })
 

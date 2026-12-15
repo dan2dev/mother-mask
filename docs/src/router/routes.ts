@@ -21,6 +21,7 @@ import * as overview from '../pages/overview.ts'
 import * as quickStart from '../pages/quick-start.ts'
 import * as frameworks from '../pages/frameworks.ts'
 import * as examples from '../pages/examples.ts'
+import * as playground from '../pages/playground.ts'
 import * as advancedPatterns from '../pages/advanced-patterns.ts'
 import * as editing from '../pages/editing.ts'
 import * as decimals from '../pages/decimals.ts'
@@ -80,6 +81,15 @@ export const ROUTES: readonly Route[] = [
       'Install mother-mask and bind your first TypeScript input mask in a few lines: HTML input, bind(), and cleanup on dispose.',
     priority: 0.8,
     page: quickStart,
+  },
+  {
+    slug: 'playground',
+    path: 'playground',
+    label: 'Playground',
+    title: 'Mask playground — mother-mask',
+    description: 'Build a pattern or decimal input mask, configure its options, test it live, and copy ready-to-use TypeScript and HTML.',
+    priority: 0.9,
+    page: playground,
   },
   {
     slug: 'frameworks',
@@ -182,6 +192,7 @@ export const ROUTES: readonly Route[] = [
   },
 ]
 
+export const DOC_ROUTES = ROUTES.filter((route) => route.group)
 const BY_PATH = new Map(ROUTES.map((route) => [route.path, route]))
 
 export const HOME: Route = ROUTES[0]!
@@ -196,7 +207,7 @@ export function routeByPath(path: string): Route | undefined {
  * than being an error.
  */
 export function neighbours(slug: string): { prev?: Route; next?: Route } {
-  const i = ROUTES.findIndex((item) => item.slug === slug)
+  const i = DOC_ROUTES.findIndex((item) => item.slug === slug)
   if (i === -1) return {}
-  return { prev: ROUTES[i - 1], next: ROUTES[i + 1] }
+  return { prev: DOC_ROUTES[i - 1], next: DOC_ROUTES[i + 1] }
 }

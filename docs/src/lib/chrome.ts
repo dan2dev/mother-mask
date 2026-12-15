@@ -26,13 +26,27 @@ function initCopyButtons(): void {
 
     // A copy button sits next to the thing it copies: a code block's <pre>, or
     // the install box's <code>.
-    const source = button.parentElement?.querySelector('pre, code')
+    const source = button.closest('.code-block, .install-box')?.querySelector('pre, code')
     if (!source) return
+    const block = button.closest('.code-block')
+    block?.querySelector('.copy-feedback')?.remove()
 
     try {
       await navigator.clipboard.writeText(source.textContent ?? '')
     } catch {
-      return // Denied permission or an insecure context: leave the button alone.
+      if (block) {
+        const selection = window.getSelection()
+        const range = document.createRange()
+        range.selectNodeContents(source)
+        selection?.removeAllRanges()
+        selection?.addRange(range)
+        const feedback = document.createElement('p')
+        feedback.className = 'copy-feedback'
+        feedback.setAttribute('role', 'status')
+        feedback.textContent = 'Clipboard access is blocked. Code selected — press Ctrl+C (⌘C on Mac) to copy.'
+        block.append(feedback)
+      }
+      return
     }
 
     button.classList.add('copied')

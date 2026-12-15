@@ -16,14 +16,13 @@ import { Header } from './components/Header.ts'
 import { IconSprite } from './components/icons.ts'
 import { PageNav } from './components/PageNav.ts'
 import { Sidebar } from './components/Sidebar.ts'
-import { Toc } from './components/Toc.ts'
 import { activeRoute, router } from './router/router.ts'
 
 /**
- * The home page is the marketing page: full-bleed hero, no sidebar, no
- * prev/next. Every other route is a docs page and gets both.
+ * The home page and playground have their own layouts. Documentation pages
+ * share the sidebar and reading-order navigation.
  */
-const isDocs = () => activeRoute().path !== ''
+const isDocs = () => activeRoute().path !== '' && activeRoute().slug !== 'playground'
 
 export function App() {
   return div(
@@ -33,9 +32,8 @@ export function App() {
     Header(),
 
     div(
-      // Home vs docs layout is `body.home-page`, which the router sets directly
-      // — see global.css. The sidebar, contents and prev/next still key off the
-      // active route, since those are whole subtrees rather than a class.
+      // The router applies page layout classes directly to body so they can
+      // change after hydration. Navigation follows the active route.
       { className: 'layout' },
 
       when(isDocs, Sidebar()),
@@ -46,10 +44,9 @@ export function App() {
         // order, so the router can move focus here after a navigation — a page
         // change a screen reader would otherwise have no way to notice.
         main({ id: 'main-content', tabindex: '-1' }, router.outlet(), when(isDocs, PageNav())),
-        Footer(),
+        when(() => activeRoute().slug !== 'playground', Footer()),
       ),
 
-      when(isDocs, Toc()),
     ),
   )
 }

@@ -12,10 +12,10 @@
     "test": "bun test tests"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
-    "shiki": "^4.6.0",
+    "@types/bun": "^1.4.5",
+    "shiki": "^4.6.1",
     "typescript": "~7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.3"
   },
   "dependencies": {
     "mother-mask": "file:../packages/mother-mask",

@@ -40,7 +40,7 @@ export async function renderPage(url: string): Promise<RenderedPage> {
     return {
       head: renderHeadTags(headTagsFor(page)),
       html: renderToString(App),
-      bodyClass: page.path === '' ? 'home-page' : '',
+      bodyClass: page.path === '' ? 'home-page' : page.slug === 'playground' ? 'playground-page' : '',
     }
   })
 }

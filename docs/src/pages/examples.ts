@@ -1,9 +1,13 @@
 import { CodeBlock } from '../components/CodeBlock.ts'
-import { ExampleCard } from '../components/ExampleCard.ts'
+import { ExampleCard as Demo, type ExampleCardOptions } from '../components/ExampleCard.ts'
 import { alphanumerics, countHint, createDemos, digits, setHint, uppercaseAlphanumeric, uppercaseLetter, $ } from '../demos/live.ts'
 import type { PageTeardown } from '../router/page.ts'
 
 const hint = (id: string, text: string) => span({ className: 'hint', id }, text)
+
+function ExampleCard(options: ExampleCardOptions, ...children: NodeModLike<'div'>[]) {
+  return Demo({ ...options, collapsibleCode: true }, ...children)
+}
 
 export function view() {
   return div(
@@ -11,109 +15,131 @@ export function view() {
     section(
       { id: 'examples' },
       h1({ className: 'page-title' }, 'Examples'),
-      p(
-        { className: 'section-sub' },
-        'Every field below is live. “Complete” means the expected number of characters is present, not that a date, checksum, card, or identifier is valid. Validate those separately in your application.',
+      p({ className: 'section-sub' }, 'Type in a field to try a mask. Open “Show code” to use it in your app.'),
+      nav(
+        { className: 'example-categories', 'aria-label': 'Example categories' },
+        a({ href: '#common-formats' }, 'Common'),
+        a({ href: '#dates-and-editing' }, 'Dates & editing'),
+        a({ href: '#currency-and-numbers' }, 'Currency'),
+        a({ href: '#regional-formats' }, 'Regional'),
       ),
-      p('Examples that normalize case share these local token definitions:'),
-      CodeBlock('examples-tokens'),
+      p({ className: 'examples-note' }, '“Complete” means the expected character count is present. Validate dates, card numbers, and identifiers separately.'),
 
-      div(
-        { className: 'examples-grid' },
-
-        ExampleCard(
-          { title: 'CPF', inputId: 'ex-cpf', placeholder: '000.000.000-00', inputmode: 'numeric' },
-          hint('ex-cpf-hint', '11 digits'),
-        ),
-
-        ExampleCard(
-          { title: 'CNPJ (alphanumeric)', inputId: 'ex-cnpj', placeholder: 'AA.AAA.AAA/AAAA-00' },
-          hint('ex-cnpj-hint', '12 alphanumeric + 2 digits'),
-        ),
-
-        ExampleCard({ title: 'CEP', inputId: 'ex-cep', placeholder: '00000-000', inputmode: 'numeric' }, hint('ex-cep-hint', '8 digits')),
-
-        ExampleCard(
-          { title: 'Phone — array mask', inputId: 'ex-phone', placeholder: '(00) 00000-0000', inputmode: 'tel' },
-          hint('ex-phone-hint', '10 or 11 digits — mask switches automatically'),
-        ),
-
-        ExampleCard(
-          { title: 'Date — segmented (default)', inputId: 'ex-date-seg', placeholder: 'DD/MM/YYYY', inputmode: 'numeric', value: '25/12/2025' },
-          span({ className: 'hint' }, 'select "12" and retype — day and year stay put'),
-        ),
-
-        ExampleCard(
-          {
-            title: ['Date — flat (', code('segmented: false'), ')'],
-            inputId: 'ex-date-flat',
-            placeholder: 'DD/MM/YYYY',
-            inputmode: 'numeric',
-            value: '25/12/2025',
-          },
-          span({ className: 'hint' }, 'same edit here pulls the year forward'),
-        ),
-
-        ExampleCard(
-          { title: 'Date — eager (default)', inputId: 'ex-date-eager', placeholder: 'DD/MM/YYYY', inputmode: 'numeric' },
-          span({ className: 'hint' }, 'type "25" — the "/" appears before you type it'),
-        ),
-
-        ExampleCard(
-          {
-            title: ['Date — not eager (', code('eager: false'), ')'],
-            inputId: 'ex-date-not-eager',
-            placeholder: 'DD/MM/YYYY',
-            inputmode: 'numeric',
-          },
-          span({ className: 'hint' }, 'type "25" — the "/" waits for the next digit'),
-        ),
-
-        ExampleCard(
-          { title: ['Date — one or two digits (', code('{min,max}'), ')'], inputId: 'ex-date-flex', placeholder: 'D/M/YYYY', inputmode: 'numeric' },
-          span({ className: 'hint' }, 'type "3/4/1986" — the "/" you type commits the short segment'),
-        ),
-
-        ExampleCard(
-          { title: 'Time', inputId: 'ex-time', placeholder: 'HH:MM', inputmode: 'numeric', value: '14:30' },
-          span({ className: 'hint' }, 'simple HH:MM bind mask'),
-        ),
-
-        ExampleCard({ title: 'License plate', inputId: 'ex-plate', placeholder: 'ABC-1234' }, span({ className: 'hint' }, 'letters then digits')),
-
-        ExampleCard({ title: 'Mercosul plate', inputId: 'ex-mercosul', placeholder: 'ABC-1D23' }, span({ className: 'hint' }, 'letter/digit mixed pattern')),
-
-        ExampleCard(
-          { title: 'Credit card — array mask', inputId: 'ex-card', placeholder: '0000 0000 0000 0000', inputmode: 'numeric' },
-          hint('ex-card-hint', '15 or 16 digits; length selects the layout'),
-        ),
-
-        ExampleCard({ title: 'Currency (USD-style)', inputId: 'ex-usd', placeholder: '$0.00', inputmode: 'decimal' }),
-
-        ExampleCard(
-          { title: 'Currency (EUR-style)', inputId: 'ex-eur', placeholder: '0,00 €', inputmode: 'decimal' },
-          span({ className: 'hint' }, '"." also opens the fraction'),
-        ),
-
-        ExampleCard({ title: 'Whole numbers', inputId: 'ex-qty', placeholder: '0 units', inputmode: 'numeric' }),
-
-        ExampleCard(
-          { title: 'Negative values', inputId: 'ex-balance', placeholder: '$0.00', inputmode: 'decimal' },
-          span({ className: 'hint' }, 'type "-" anywhere to flip the sign'),
-        ),
-
-        ExampleCard(
-          { title: 'Decimal push', inputId: 'ex-push', placeholder: '$0.00', inputmode: 'decimal' },
-          span({ className: 'hint' }, 'cents fill from the right: $23.00 + "4", "5", "6" → $234.56; Backspace → $23.45'),
-        ),
-
-        ExampleCard(
-          { title: 'Masked value vs. raw value', inputId: 'ex-raw', placeholder: '000.000.000-00', inputmode: 'numeric' },
-          div(
-            { className: 'raw-outputs' },
-            div(span({ className: 'hint' }, 'masked'), output({ id: 'ex-raw-masked' }, '—')),
-            div(span({ className: 'hint' }, 'raw digits'), output({ id: 'ex-raw-digits' }, '—')),
+      section(
+        { id: 'common-formats', className: 'examples-group', 'aria-labelledby': 'common-formats-heading' },
+        h2({ id: 'common-formats-heading' }, 'Common formats'),
+        p('Phone numbers, time, and credit cards.'),
+        div(
+          { className: 'examples-grid' },
+          ExampleCard(
+            { title: 'Phone number', inputId: 'ex-phone', placeholder: '(00) 00000-0000', inputmode: 'tel' },
+            hint('ex-phone-hint', '10 or 11 digits — mask switches automatically'),
           ),
+          ExampleCard(
+            { title: 'Time', inputId: 'ex-time', placeholder: 'HH:MM', inputmode: 'numeric', value: '14:30' },
+            span({ className: 'hint' }, 'simple HH:MM bind mask'),
+          ),
+          ExampleCard(
+            { title: 'Credit card', inputId: 'ex-card', placeholder: '0000 0000 0000 0000', inputmode: 'numeric' },
+            hint('ex-card-hint', '15 or 16 digits; length selects the layout'),
+          ),
+        ),
+      ),
+
+      section(
+        { id: 'dates-and-editing', className: 'examples-group', 'aria-labelledby': 'dates-and-editing-heading' },
+        h2({ id: 'dates-and-editing-heading' }, 'Dates & editing'),
+        p('Compare how masks handle separators, selection edits, and raw values.'),
+        div(
+          { className: 'examples-grid' },
+          ExampleCard(
+            { title: 'Date (default)', inputId: 'ex-date-seg', placeholder: 'DD/MM/YYYY', inputmode: 'numeric', value: '25/12/2025' },
+            span({ className: 'hint' }, 'select "12" and retype — day and year stay put'),
+          ),
+          ExampleCard(
+            {
+              title: 'Edit across segments',
+              inputId: 'ex-date-flat',
+              placeholder: 'DD/MM/YYYY',
+              inputmode: 'numeric',
+              value: '25/12/2025',
+            },
+            span({ className: 'hint' }, 'same edit here pulls the year forward'),
+          ),
+          ExampleCard(
+            { title: 'Immediate separators', inputId: 'ex-date-eager', placeholder: 'DD/MM/YYYY', inputmode: 'numeric' },
+            span({ className: 'hint' }, 'type "25" — the "/" appears before you type it'),
+          ),
+          ExampleCard(
+            {
+              title: 'Separators on the next digit',
+              inputId: 'ex-date-not-eager',
+              placeholder: 'DD/MM/YYYY',
+              inputmode: 'numeric',
+            },
+            span({ className: 'hint' }, 'type "25" — the "/" waits for the next digit'),
+          ),
+          ExampleCard(
+            { title: 'Flexible day and month', inputId: 'ex-date-flex', placeholder: 'D/M/YYYY', inputmode: 'numeric' },
+            span({ className: 'hint' }, 'type "3/4/1986" — the "/" you type commits the short segment'),
+          ),
+          ExampleCard(
+            { title: 'Masked value vs. raw value', inputId: 'ex-raw', placeholder: '000.000.000-00', inputmode: 'numeric' },
+            div(
+              { className: 'raw-outputs' },
+              div(span({ className: 'hint' }, 'masked'), output({ id: 'ex-raw-masked' }, '—')),
+              div(span({ className: 'hint' }, 'raw digits'), output({ id: 'ex-raw-digits' }, '—')),
+            ),
+          ),
+        ),
+      ),
+
+      section(
+        { id: 'currency-and-numbers', className: 'examples-group', 'aria-labelledby': 'currency-and-numbers-heading' },
+        h2({ id: 'currency-and-numbers-heading' }, 'Currency & numbers'),
+        p('Format amounts, quantities, and negative values.'),
+        div(
+          { className: 'examples-grid' },
+          ExampleCard({ title: 'Currency (USD-style)', inputId: 'ex-usd', placeholder: '$0.00', inputmode: 'decimal' }),
+          ExampleCard(
+            { title: 'Currency (EUR-style)', inputId: 'ex-eur', placeholder: '0,00 €', inputmode: 'decimal' },
+            span({ className: 'hint' }, '"." also opens the fraction'),
+          ),
+          ExampleCard({ title: 'Whole numbers', inputId: 'ex-qty', placeholder: '0 units', inputmode: 'numeric' }),
+          ExampleCard(
+            { title: 'Negative values', inputId: 'ex-balance', placeholder: '$0.00', inputmode: 'decimal' },
+            span({ className: 'hint' }, 'type "-" anywhere to flip the sign'),
+          ),
+          ExampleCard(
+            { title: 'Decimal push', inputId: 'ex-push', placeholder: '$0.00', inputmode: 'decimal' },
+            span({ className: 'hint' }, 'cents fill from the right: $23.00 + "4", "5", "6" → $234.56; Backspace → $23.45'),
+          ),
+        ),
+      ),
+
+      section(
+        { id: 'regional-formats', className: 'examples-group', 'aria-labelledby': 'regional-formats-heading' },
+        h2({ id: 'regional-formats-heading' }, 'Regional formats'),
+        p('Brazilian identifiers, postal codes, and license plates.'),
+        details(
+          { className: 'example-tokens' },
+          summary('Custom tokens used in these examples'),
+          p('CNPJ and license plates use these token definitions to accept and uppercase letters.'),
+          CodeBlock('examples-tokens'),
+        ),
+        div(
+          { className: 'examples-grid' },
+          ExampleCard(
+            { title: 'CPF (Brazilian tax ID)', inputId: 'ex-cpf', placeholder: '000.000.000-00', inputmode: 'numeric' },
+            hint('ex-cpf-hint', '11 digits'),
+          ),
+          ExampleCard(
+            { title: 'CNPJ (alphanumeric)', inputId: 'ex-cnpj', placeholder: 'AA.AAA.AAA/AAAA-00' },
+            hint('ex-cnpj-hint', '12 alphanumeric + 2 digits'),
+          ),
+          ExampleCard({ title: 'CEP (Brazilian postal code)', inputId: 'ex-cep', placeholder: '00000-000', inputmode: 'numeric' }, hint('ex-cep-hint', '8 digits')),
+          ExampleCard({ title: 'License plate', inputId: 'ex-plate', placeholder: 'ABC-1234' }, span({ className: 'hint' }, 'letters then digits')),
+          ExampleCard({ title: 'Mercosul plate', inputId: 'ex-mercosul', placeholder: 'ABC-1D23' }, span({ className: 'hint' }, 'letter/digit mixed pattern')),
         ),
       ),
     ),

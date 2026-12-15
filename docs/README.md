@@ -47,7 +47,7 @@ page, then writes `dist/sitemap.xml`.
 | `src/router/router.ts` | The nuclo-router instance built from `routes.ts`, `activeRoute()`, and the `onNavigate` hook: head, scroll, focus |
 | `src/router/head.ts` | Per-route `<head>`, serialized by the server and applied by the router |
 | `src/router/url.ts` | Base path and the pathname → route mapping the server uses for status codes and canonical redirects |
-| `src/app.ts` | `App`, the shell (header, sidebar, `<main>` with `router.outlet()`, "On this page", footer), used by both renderers |
+| `src/app.ts` | `App`, the shell (header, sidebar, `<main>` with `router.outlet()`, footer), used by both renderers |
 | `src/app-handler.ts` | The shared render handler (dev server and prerender) — resolves a URL to a route, renders it, fills in the HTML template |
 | `src/entry-server.ts` | `renderPage()`: a request URL in, `{ head, html, bodyClass }` out |
 | `src/pages/*.ts` | One module per page: `view()` for markup, its root's `onMount` for live demos |
@@ -95,10 +95,6 @@ must be isomorphic — Nuclo builders only, no `document`, no bound inputs. Thos
 belong in the root's `onMount` (by convention a local `setup()`), which Nuclo
 runs once the page is in the DOM — claimed by `hydrate()` or inserted by a
 navigation — and whose return value it calls when the router removes the page.
-
-Every `SectionHeading` and `ExampleCard` lists itself in the "On this page"
-rail with Nuclo's `into()` (`src/components/Toc.ts`), so a new section shows up
-there without touching anything else.
 
 ## SEO
 
